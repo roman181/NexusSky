@@ -1,102 +1,73 @@
+<div align="center">
+
+<img src="assets/nexus-sky-banner.webp" alt="NEXUS SKY - One System. Multiple Minds. One Mission." width="100%">
+
 # NEXUS SKY
 
-<p align="center">
-  <img src="assets/nexus-sky-banner.jpg" alt="NEXUS SKY banner" width="100%">
-</p>
+### Autonomous AI Office & Agent Operating System
 
-<p align="center">
-  <strong>One System. Multiple Minds. One Mission.</strong><br>
-  Autonomous AI Office & Agent Operating System
-</p>
+**One System. Multiple Minds. One Mission.**
 
-<p align="center">
-  <img alt="Open Source" src="https://img.shields.io/badge/Open%20Source-Modular-20e85a?style=for-the-badge">
-  <img alt="Powered by AI" src="https://img.shields.io/badge/Powered%20by-AI-00d9ff?style=for-the-badge">
-  <img alt="Platform" src="https://img.shields.io/badge/Platform-Android%20%7C%20Linux-20e85a?style=for-the-badge">
-  <img alt="Status" src="https://img.shields.io/badge/Status-Planning%20%26%20Integration-orange?style=for-the-badge">
-</p>
+[![Open Source](https://img.shields.io/badge/Open%20Source-Modular-39ff14?style=for-the-badge)](https://github.com/roman181/NexusSky)
+[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Linux-00d9ff?style=for-the-badge)](#planned-capabilities)
+[![Powered by AI](https://img.shields.io/badge/Powered%20by-AI-8a5cff?style=for-the-badge)](#)
 
-<p align="center"><em>Build · Control · Evolve</em></p>
+</div>
 
 ---
 
-## The vision
+<img src="assets/nexus-sky-overview.webp" alt="NEXUS SKY project overview" width="100%">
 
-NEXUS SKY is a mobile-first, modular AI agent environment designed to bring AI models, autonomous agents, tools, memory and workflows together in one controlled workspace.
+## What is NEXUS SKY?
 
-The goal is a unified AI office that can run across Android, Linux and connected cloud services while keeping the user in charge of consequential actions.
+NEXUS SKY is a mobile-first, modular AI agent environment designed to bring multiple AI models, specialized agents, tools and workflows together in one controlled operating environment.
 
-<p align="center">
-  <img src="assets/nexus-sky-overview.jpg" alt="NEXUS SKY AI Office overview" width="100%">
-</p>
+The project is planned around the HORUS Android/Linux runtime foundation. NEXUS SKY adds an orchestration and control layer for model management, agent coordination, shared memory, workflows and an AI Office dashboard.
 
-## Core modules
-
-| Module | Purpose |
-|---|---|
-| **AI Models** | Manage local and cloud model providers |
-| **Agents** | Organize specialized agents, roles and skills |
-| **Terminal** | Access the Android/Linux execution environment |
-| **Memory** | Maintain shared project context and knowledge |
-| **Plugins** | Connect tools and external services |
-| **Security** | Enforce permissions, approvals and audit trails |
-| **Cloud & Local** | Combine on-device and remote capabilities |
-| **XP & Level** | Track agent progress and capability development |
-
-## Platform direction
-
-- **Android** — mobile-first host and control surface
-- **Linux** — command-line and runtime environment
-- **Web** — dashboard and remote access
-- **Local + Cloud** — selectable inference backends
-
-## Project principles
-
-1. **User authority first.** The user remains the highest decision-maker.
-2. **Autonomous, but controlled.** Agents operate within explicit permissions and approval gates.
-3. **Local-first where practical.** Cloud models are optional providers.
-4. **Modular by design.** Models, agents, skills and integrations can be replaced independently.
-5. **Auditable actions.** Consequential operations should be traceable and reversible where possible.
+> **Autonomous, but controlled.** The user remains the highest authority. Important actions stay behind explicit permissions and approval gates.
 
 ## Planned capabilities
 
-- Android-hosted Linux runtime and persistent terminal sessions (HORUS foundation)
-- Model/provider registry for cloud and local inference
-- Agent registry, roles, skills and task routing
-- Shared memory and project knowledge
-- Workflow/task engine with approval checkpoints
-- Office dashboard and agent activity view
-- XP/level progression as capability metadata, never as a permissions bypass
-- GitHub, SSH and external service bridges
-
-## Current project status
-
-This repository currently contains the NEXUS SKY project scaffold and architecture documents. The HORUS source tree has **not yet been imported**. The intended upstream is [scarif-labs/horus](https://github.com/scarif-labs/horus); integration must preserve upstream history, license terms and third-party notices.
-
-| Area | Status |
+| Module | Purpose |
 |---|---|
-| Project definition | In progress |
-| Architecture and security docs | Available |
-| HORUS upstream integration | Not yet imported |
-| Runtime adapter | Planned |
-| Control plane and agent orchestration | Planned |
-| Android build and release | Planned |
+| **AI Models** | Connect cloud providers and local model runtimes |
+| **Agents** | Manage specialized agents, roles, skills and task routing |
+| **Terminal** | Work with Android-hosted Linux environments and persistent sessions |
+| **Memory** | Share project context and structured knowledge |
+| **Plugins** | Extend the system with tools and external service bridges |
+| **Security** | Apply permissions, approval gates and auditable actions |
+| **Cloud & Local** | Combine online services with local-first execution |
+| **XP & Levels** | Track agent experience and progression without bypassing permissions |
+
+## Core principles
+
+1. **User authority:** the user remains in control of consequential actions.
+2. **Bounded autonomy:** agents operate within explicit permissions.
+3. **Local-first where practical:** cloud services are optional providers.
+4. **Modular by design:** models, agents and tools can be replaced independently.
+5. **Auditable execution:** important actions should be traceable and reversible where possible.
+
+## Project status
+
+<sub>Early-stage project definition and integration scaffold. The HORUS source tree has not yet been imported into this repository.</sub>
+
+- Runtime foundation: [scarif-labs/horus](https://github.com/scarif-labs/horus)
+- NEXUS SKY repository: [roman181/NexusSky](https://github.com/roman181/NexusSky)
+- Current focus: preserve upstream history, audit the runtime, then build the NEXUS SKY control plane.
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Security model](docs/SECURITY.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Upstream and attribution](docs/UPSTREAM.md)
+- [Upstream notes](docs/UPSTREAM.md)
 
-## Getting started
+## Vision
 
-At this stage, start with the documentation above. There is not yet a complete runnable NEXUS SKY application in this repository.
+<div align="center">
 
-## Contributing
+**BUILD · CONTROL · EVOLVE**
 
-Issues and focused proposals are welcome. Please include the use case, expected behavior, security implications and platform constraints.
+*One system. Multiple minds. One mission.*
 
----
-
-<p align="center"><strong>NEXUS SKY</strong><br>One System. Multiple Minds. One Mission.</p>
+</div>
