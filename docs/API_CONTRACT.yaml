@@ -1,0 +1,250 @@
+openapi: 3.1.0
+info:
+  title: NEXUS SKY Runtime Bridge
+  version: 0.1.0
+  description: Draft contract between the NEXUS SKY dashboard/control plane and a trusted HORUS-backed runtime adapter. Specification only; no server is deployed.
+servers:
+  - url: http://127.0.0.1:8765/api/v1
+    description: Local development only
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      summary: Runtime health and adapter capabilities
+      security: []
+      responses:
+        '200':
+          description: Runtime status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /metrics:
+    get:
+      summary: Read resource metrics
+      responses:
+        '200':
+          description: Current metrics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Metrics'
+  /agents:
+    get:
+      summary: List registered agents
+      responses:
+        '200':
+          description: Agent registry
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Agent'
+  /tasks:
+    get:
+      summary: List tasks visible to the current user
+      responses:
+        '200':
+          description: Task queue
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Task'
+    post:
+      summary: Create a task request without executing it
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title:
+                  type: string
+                  minLength: 1
+                  maxLength: 200
+                description:
+                  type: string
+                  maxLength: 10000
+                agentId:
+                  type: string
+                requestedCapabilities:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '201':
+          description: Task request created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: Invalid request
+        '401':
+          description: Authentication required
+        '403':
+          description: Policy denied
+  /approvals:
+    get:
+      summary: List pending approval requests
+      responses:
+        '200':
+          description: Pending approvals
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Approval'
+  /approvals/{approvalId}/decision:
+    post:
+      summary: Record an owner approval or rejection
+      parameters:
+        - name: approvalId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision, confirmation]
+              properties:
+                decision:
+                  type: string
+                  enum: [approved, rejected]
+                confirmation:
+                  type: string
+                  enum: [OWNER_CONFIRMED]
+                reason:
+                  type: string
+                  maxLength: 1000
+      responses:
+        '200':
+          description: Decision recorded
+        '403':
+          description: Caller is not the owner or policy denied
+        '404':
+          description: Approval request not found
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Health:
+      type: object
+      required: [status, adapterVersion, capabilities]
+      properties:
+        status:
+          type: string
+          enum: [online, degraded, offline]
+        adapterVersion:
+          type: string
+        runtime:
+          type: string
+          enum: [horus, mock, unknown]
+        capabilities:
+          type: array
+          items:
+            type: string
+        checkedAt:
+          type: string
+          format: date-time
+    Metrics:
+      type: object
+      properties:
+        cpuPercent:
+          type: number
+          minimum: 0
+          maximum: 100
+        memoryUsedBytes:
+          type: integer
+          minimum: 0
+        memoryTotalBytes:
+          type: integer
+          minimum: 0
+        storageUsedBytes:
+          type: integer
+          minimum: 0
+        storageTotalBytes:
+          type: integer
+          minimum: 0
+        sampledAt:
+          type: string
+          format: date-time
+    Agent:
+      type: object
+      required: [id, name, role, status]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+        status:
+          type: string
+          enum: [ready, busy, paused, error, offline]
+        level:
+          type: integer
+          minimum: 1
+        xp:
+          type: integer
+          minimum: 0
+    Task:
+      type: object
+      required: [id, title, state, createdAt]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        state:
+          type: string
+          enum: [queued, planned, awaiting_approval, running, completed, failed, cancelled]
+        createdAt:
+          type: string
+          format: date-time
+        assignedAgentId:
+          type: string
+    Approval:
+      type: object
+      required: [id, actionType, summary, risk, createdAt]
+      properties:
+        id:
+          type: string
+        actionType:
+          type: string
+        summary:
+          type: string
+        risk:
+          type: string
+          enum: [low, medium, high, critical]
+        createdAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: string
+          format: date-time
