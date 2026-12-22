@@ -12,6 +12,8 @@
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Linux-00d9ff?style=for-the-badge)](#planned-capabilities)
 [![Powered by AI](https://img.shields.io/badge/Powered%20by-AI-8a5cff?style=for-the-badge)](#)
 
+[**🚀 OPEN NEXUS SKY WEB UI**](./index.html)
+
 </div>
 
 ---
@@ -25,6 +27,15 @@ NEXUS SKY is a mobile-first, modular AI agent environment designed to bring mult
 The project is planned around the HORUS Android/Linux runtime foundation. NEXUS SKY adds an orchestration and control layer for model management, agent coordination, shared memory, workflows and an AI Office dashboard.
 
 > **Autonomous, but controlled.** The user remains the highest authority. Important actions stay behind explicit permissions and approval gates.
+
+## Web UI Preview
+
+The repository includes an interactive, responsive dashboard concept for smartphones and desktop browsers.
+
+- [Open the dashboard source](index.html)
+- [View the web UI on GitHub Pages](https://roman181.github.io/NexusSky/)
+
+> **Demo notice:** Dashboard values, agent activity, switches and tasks are sample data stored only in the browser. The UI is not yet connected to a live model provider or HORUS runtime.
 
 ## Planned capabilities
 
