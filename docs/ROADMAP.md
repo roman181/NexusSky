@@ -2,9 +2,10 @@
 
 ## Stage 0 — Fork and baseline audit
 - [ ] Create roman181/NexusSky as a true fork of scarif-labs/horus
-- [ ] Preserve upstream MIT license and third-party notices
-- [ ] Record the exact upstream commit and default branch
-- [ ] Inventory app IDs, package names, build variants and native modules
+- [x] Preserve upstream MIT license and third-party notices in the integration requirements
+- [x] Record upstream repository identity and reviewed source areas
+- [x] Inventory app entry point, package metadata and native runtime surfaces
+- [ ] Import upstream source and recursive submodules
 - [ ] Run baseline install/build/test before changing behavior
 
 ## Stage 1 — Rebrand safely
@@ -17,17 +18,19 @@
 ## Stage 2 — Runtime adapter
 - [x] Draft adapter boundary and integration plan
 - [x] Define initial OpenAPI contract for health, metrics, agents, tasks and approvals
-- [ ] Document Android service lifecycle from upstream source
+- [x] Audit upstream native runtime, PTY session contract, remote access and build requirements
+- [x] Document Android/runtime integration risks and source provenance
 - [ ] Define verified terminal/session adapter interfaces
 - [ ] Define workspace and filesystem boundaries
 - [ ] Implement mock adapter and contract tests
 - [ ] Add runtime health and resource reporting
 
 ## Stage 3 — Control plane MVP
+- [x] Define controlled-autonomy and approval policy baseline
 - [ ] Agent registry and manifests
 - [ ] Model/provider registry
 - [ ] Task queue and task state machine
-- [ ] Approval gateway
+- [ ] Approval gateway with durable decisions
 - [ ] Append-only audit events
 
 ## Stage 4 — Memory and skills
