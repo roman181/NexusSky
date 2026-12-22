@@ -50,6 +50,16 @@ The repository includes an interactive, responsive dashboard concept for smartph
 | **Cloud & Local** | Combine online services with local-first execution |
 | **XP & Levels** | Track agent experience and progression without bypassing permissions |
 
+## Runtime integration
+
+The next integration milestone defines a narrow adapter between the NEXUS SKY control plane and the HORUS Android/Linux runtime. The browser must not access a shell, PTY or unrestricted filesystem directly.
+
+- [Runtime adapter design](runtime-adapter/README.md)
+- [OpenAPI contract](docs/API_CONTRACT.yaml)
+- [HORUS integration plan](docs/INTEGRATION_PLAN.md)
+
+The API contract is a draft specification, not a deployed backend. Runtime connectivity and live telemetry are not implemented yet.
+
 ## Core principles
 
 1. **User authority:** the user remains in control of consequential actions.
@@ -64,7 +74,7 @@ The repository includes an interactive, responsive dashboard concept for smartph
 
 - Runtime foundation: [scarif-labs/horus](https://github.com/scarif-labs/horus)
 - NEXUS SKY repository: [roman181/NexusSky](https://github.com/roman181/NexusSky)
-- Current focus: preserve upstream history, audit the runtime, then build the NEXUS SKY control plane.
+- Current focus: verify the upstream runtime, then implement the adapter and control plane.
 
 ## Documentation
 
