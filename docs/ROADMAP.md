@@ -1,22 +1,26 @@
 # Roadmap
 
 ## Stage 0 — Fork and baseline audit
-- [ ] Create `roman181/NexusSky` as a fork of `scarif-labs/horus`
+- [ ] Create roman181/NexusSky as a true fork of scarif-labs/horus
 - [ ] Preserve upstream MIT license and third-party notices
-- [ ] Record upstream commit and default branch
+- [ ] Record the exact upstream commit and default branch
 - [ ] Inventory app IDs, package names, build variants and native modules
 - [ ] Run baseline install/build/test before changing behavior
 
 ## Stage 1 — Rebrand safely
-- [ ] Set product name to NEXUS SKY
-- [ ] Add NexusSky brand assets and app metadata
+- [ ] Set product name to NEXUS SKY in the Android app
+- [x] Add NexusSky web dashboard concept and brand assets
+- [ ] Add NexusSky brand assets to native app metadata
 - [ ] Keep package/application ID migration as a separate reviewed change
 - [ ] Update documentation without removing upstream attribution
 
 ## Stage 2 — Runtime adapter
-- [ ] Document Android service lifecycle
-- [ ] Define terminal/session adapter interfaces
+- [x] Draft adapter boundary and integration plan
+- [x] Define initial OpenAPI contract for health, metrics, agents, tasks and approvals
+- [ ] Document Android service lifecycle from upstream source
+- [ ] Define verified terminal/session adapter interfaces
 - [ ] Define workspace and filesystem boundaries
+- [ ] Implement mock adapter and contract tests
 - [ ] Add runtime health and resource reporting
 
 ## Stage 3 — Control plane MVP
@@ -33,7 +37,8 @@
 - [ ] Tool execution policy
 
 ## Stage 5 — Office UI and evolution
-- [ ] Mobile-first office dashboard
+- [x] Mobile-first web dashboard concept
+- [ ] Connect dashboard to authenticated control-plane API
 - [ ] Agent status and session monitor
 - [ ] XP/level progression as transparent metadata
 - [ ] Capability proposals require owner approval
