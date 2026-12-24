@@ -1,0 +1,23 @@
+services:
+  nexus-sky-api:
+    build: .
+    container_name: nexus-sky-api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NEXUS_DATABASE_PATH: /app/data/nexus_sky.db
+      NEXUS_ENVIRONMENT: production
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - nexus_data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  nexus_data:
