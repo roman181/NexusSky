@@ -35,7 +35,7 @@ The repository includes an interactive, responsive dashboard concept for smartph
 - [Open the dashboard source](index.html)
 - [View the web UI on GitHub Pages](https://roman181.github.io/NexusSky/)
 
-> **Demo notice:** Dashboard values, agent activity, switches and tasks are sample data stored only in the browser. The UI is not yet connected to a live model provider or HORUS runtime.
+> **Demo notice:** Dashboard values, agent activity, switches and tasks are sample data stored only in the browser. The UI is not yet connected to a live model provider or HORUS runtime. The SKY 4.0 backend branch now contains an initial authenticated control-plane MVP; it is not yet wired to this dashboard.
 
 ## Planned capabilities
 
@@ -49,6 +49,19 @@ The repository includes an interactive, responsive dashboard concept for smartph
 | **Security** | Apply permissions, approval gates and auditable actions |
 | **Cloud & Local** | Combine online services with local-first execution |
 | **XP & Levels** | Track agent experience and progression without bypassing permissions |
+
+## SKY 4.0 Core MVP
+
+The `feature/sky-4.0-core` branch adds an initial FastAPI control plane:
+
+- Health endpoint and sample agent registry.
+- SQLite-backed task queue (requests are recorded as `queued`; no task worker executes them).
+- Approval request and owner-token decision records (decisions do not execute actions).
+- Audit event records.
+- API bearer token and separate owner bearer token.
+- Docker Compose, Termux installation helper, and GitHub Actions test workflow.
+
+See [installation guide](docs/INSTALLATION.md) and [backend overview](backend/README.md). This is an MVP scaffold, not a production-ready autonomous agent runtime.
 
 ## Runtime integration
 
@@ -95,3 +108,8 @@ The API contract is a draft specification, not a deployed backend. Runtime conne
 *One system. Multiple minds. One mission.*
 
 </div>
+
+
+## Hybrid AI Engine (Phase 2)
+
+The development branch includes local Ollama and optional OpenAI-compatible cloud inference adapters. See [Hybrid AI setup](docs/HYBRID_AI.md), [installation guide](docs/INSTALLATION.md), and [Phase 2 status](docs/PHASE_2_STATUS.md). Cloud use requires per-request opt-in; private-classified prompts are blocked from cloud routing. This is inference-only and does not provide agents with operating-system or repository write tools.
