@@ -108,3 +108,8 @@ The API contract is a draft specification, not a deployed backend. Runtime conne
 *One system. Multiple minds. One mission.*
 
 </div>
+
+
+## Hybrid AI Engine (Phase 2)
+
+The development branch includes local Ollama and optional OpenAI-compatible cloud inference adapters. See [Hybrid AI setup](docs/HYBRID_AI.md), [installation guide](docs/INSTALLATION.md), and [Phase 2 status](docs/PHASE_2_STATUS.md). Cloud use requires per-request opt-in; private-classified prompts are blocked from cloud routing. This is inference-only and does not provide agents with operating-system or repository write tools.
