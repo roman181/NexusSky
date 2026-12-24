@@ -49,3 +49,30 @@ def test_chat_endpoint_requires_api_token(monkeypatch):
     os.environ.setdefault("NEXUS_API_TOKEN", "test-api-token")
     with TestClient(app) as client:
         assert client.post("/api/v1/ai/chat", json={"messages": [{"role": "user", "content": "hello"}]}).status_code == 401
+
+
+def test_authenticated_chat_endpoint_uses_router(client, monkeypatch):
+    import nexus_sky.main as main
+
+    async def fake_route(payload):
+        return {"provider": "ollama", "model": "test-model", "content": "test response", "routing": "local-first"}
+
+    monkeypatch.setattr(main, "route_chat", fake_route)
+    response = client.post(
+        "/api/v1/ai/chat",
+        headers=API,
+        json={"messages": [{"role": "user", "content": "hello"}], "mode": "local"},
+    )
+    assert response.status_code == 200
+    assert response.json()["provider"] == "ollama"
+    assert response.json()["content"] == "test response"
+
+
+def test_provider_status_never_returns_cloud_secret(client, monkeypatch):
+    import nexus_sky.main as main
+
+    monkeypatch.setattr(main.settings, "cloud_api_key", "must-not-leak")
+    response = client.get("/api/v1/ai/providers", headers=API)
+    assert response.status_code == 200
+    assert "must-not-leak" not in response.text
+    assert response.json()["cloud"]["api_key_present"] is True
