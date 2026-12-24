@@ -47,7 +47,7 @@
 - [ ] Capability proposals require owner approval
 
 ## Stage 6 — Release hardening
-- [ ] Unit, integration and Android device tests
+- [x] Initial API unit tests and GitHub Actions CI workflow (results pending first CI run)\n- [ ] Integration and Android device tests
 - [ ] Dependency and license review
 - [ ] Threat model review
 - [ ] Reproducible release build and signed APK
