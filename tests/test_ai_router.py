@@ -6,6 +6,8 @@ from nexus_sky.ai.providers import ProviderError
 from nexus_sky.ai.schemas import ChatRequest
 from nexus_sky.main import app
 
+API = {"Authorization": "Bearer test-api-token"}
+
 
 @pytest.mark.anyio
 async def test_private_request_never_routes_to_cloud(monkeypatch):
