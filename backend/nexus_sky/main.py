@@ -10,6 +10,9 @@ from . import __version__
 from .config import settings
 from .db import audit, connect, initialize
 from .security import require_api_token, require_owner_token
+from .ai.router import route_chat
+from .ai.schemas import ChatRequest
+from .ai.providers import ProviderError
 
 app = FastAPI(title=settings.app_name, version=__version__, description="Controlled-autonomy AI office control plane. Task requests are recorded, never executed by this MVP.")
 app.add_middleware(CORSMiddleware, allow_origins=settings.allowed_origins, allow_credentials=False, allow_methods=["GET", "POST"], allow_headers=["Authorization", "Content-Type"])
@@ -44,6 +47,23 @@ class ApprovalDecision(BaseModel):
 @app.get("/api/v1/health")
 def health():
     return {"status": "online", "version": __version__, "runtime": "control-plane-only", "execution_enabled": False, "checked_at": now()}
+
+
+@app.post("/api/v1/ai/chat", dependencies=[Depends(require_api_token)])
+async def ai_chat(payload: ChatRequest):
+    try:
+        return await route_chat(payload)
+    except ProviderError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/ai/providers", dependencies=[Depends(require_api_token)])
+def ai_providers():
+    return {
+        "local": {"provider": "ollama", "configured": bool(settings.ollama_base_url and settings.local_model), "base_url": settings.ollama_base_url, "model": settings.local_model},
+        "cloud": {"provider": "openai-compatible", "configured": bool(settings.cloud_base_url and settings.cloud_model and settings.cloud_api_key), "base_url": settings.cloud_base_url, "model": settings.cloud_model, "api_key_present": bool(settings.cloud_api_key)},
+        "privacy": {"private_data_cloud_allowed": False, "cloud_requires_explicit_opt_in": True},
+    }
 
 
 @app.get("/api/v1/agents", dependencies=[Depends(require_api_token)])
