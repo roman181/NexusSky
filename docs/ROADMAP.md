@@ -27,11 +27,11 @@
 
 ## Stage 3 — Control plane MVP
 - [x] Define controlled-autonomy and approval policy baseline
-- [ ] Agent registry and manifests
-- [ ] Model/provider registry
-- [ ] Task queue and task state machine
-- [ ] Approval gateway with durable decisions
-- [ ] Append-only audit events
+- [x] Initial static agent registry endpoint (sample entries; no agent runtime)
+- [x] Local Ollama and OpenAI-compatible cloud provider adapters (inference only)
+- [x] SQLite queued task records (no execution worker)
+- [x] Owner-token protected approval decision records (no execution coupling)
+- [x] SQLite audit event records (application-level append-only convention)
 
 ## Stage 4 — Memory and skills
 - [ ] Workspace knowledge index
